@@ -23,29 +23,23 @@ main{max-width:1100px;margin:auto;padding:20px}
 section{padding:40px 12px;border-bottom:1px solid rgba(255,121,0,.45);text-align:center}
 h2{font-size:clamp(24px,4vw,38px)}
 .intro{max-width:800px;margin:auto;line-height:1.7;color:#ffac57}
-
-/* 5 BOUTON KLIKAB */
 .five-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px;margin:22px auto}
 .five-btns a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px 10px;border:2px solid #ff7900;border-radius:14px;background:linear-gradient(145deg,#241000,#000);color:#ffac57;font-weight:bold;text-align:center}
 .five-btns a:hover{background:#ff7900;color:#000}
 @media(max-width:700px){.five-btns{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.five-btns{grid-template-columns:1fr}}
-
-/* VOICE BOX - menm jan ak foto ou a */
 .voice{max-width:640px;margin:22px auto;border:2px solid #ff7900;border-radius:18px;background:#100700;padding:16px;text-align:center}
 .voice-top{border:1px solid #ff7900;border-radius:10px;padding:12px;font-weight:bold}
 .voice img{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0}
+.voice video{display:block;width:100%;height:auto;border:2px solid #ff7900;border-radius:14px;margin:12px 0;background:#000}
 .voice-btn{display:block;padding:14px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold}
 .voice-input{display:flex;gap:8px;margin-top:10px}
 .voice-input input{flex:1;padding:12px;border-radius:10px;border:1px solid #ff7900;background:#000;color:#ffac57}
 .voice-input button{padding:12px 16px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold;border:0;cursor:pointer}
-
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;text-align:left;margin-top:20px}
 .card{background:linear-gradient(140deg,#241000,#050505);border:1px solid rgba(255,121,0,.45);border-radius:16px;padding:22px}
 .card h3{margin-top:0}
 .card p{color:#ffac57;line-height:1.6}
-
-/* 10 SOCIAL - CHAK AK PWOP KOULE LI */
 .socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
 .socials a{--c:#ff7900;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:12px 10px;border:2px solid var(--c);border-radius:14px;background:#100700;color:var(--c);font-weight:bold}
 .socials a:hover{background:var(--c);color:#000}
@@ -53,7 +47,9 @@ h2{font-size:clamp(24px,4vw,38px)}
 .fb{--c:#1877F2}.wa{--c:#25D366}.tt{--c:#FE2C55}.ig{--c:#E4405F}.tg{--c:#26A5E4}
 .yt{--c:#FF0033}.sp{--c:#1ED760}.x{--c:#FFFFFF}.truth{--c:#7866FF}.li{--c:#0A66C2}
 @media(max-width:700px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
+.contact-box{max-width:700px;margin:22px auto;border:2px solid #ff7900;border-radius:18px;background:linear-gradient(145deg,#190900,#000);padding:24px;text-align:center}
+.contact-box p{margin:12px 0;font-size:18px;font-weight:bold;color:#ffac57}
+.contact-box a{color:#ffac57}
 .contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 .contact-btns a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold}
 footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff7900}
@@ -86,7 +82,6 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <h2 data-fr="LÉOGÂNE INFO" data-en="LEOGANE INFO" data-ht="LÉOGÂNE INFO">LÉOGÂNE INFO</h2>
 <p class="intro" data-fr="Un espace pour les nouvelles, les reportages et la culture de Léogâne. Nous donnons aux gens d'ici et de la diaspora un endroit pour raconter ce qui se passe dans leurs communautés." data-en="A space for news, reporting, and Léogâne culture. We give people at home and in the diaspora a place to tell the story of what's happening in their communities." data-ht="Yon espas pou nouvèl, repòtaj ak kilti Léogâne. Nou bay moun lakay ak nan dyaspora a yon kote pou rakonte sa k ap pase nan kominote yo.">Yon espas pou nouvèl, repòtaj ak kilti Léogâne. Nou bay moun lakay ak nan dyaspora a yon kote pou rakonte sa k ap pase nan kominote yo.</p>
 
-<!-- 5 BOUTON KLIKAB -->
 <div class="five-btns">
 <a href="#nouvelles" data-fr="📰 NOUVELLES" data-en="📰 NEWS" data-ht="📰 NOUVÈL">📰 NOUVÈL</a>
 <a href="#culture" data-fr="🎶 CULTURE" data-en="🎶 CULTURE" data-ht="🎶 KILTI">🎶 KILTI</a>
@@ -98,6 +93,10 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <div class="voice" id="voice">
 <div class="voice-top" data-fr="ALLO ALLO LÉOGÂNE INFO, ÉCOUTE-NOUS, NOUS T'AIMONS DÉJÀ" data-en="HELLO HELLO LÉOGÂNE INFO, LISTEN TO US, WE ALREADY LOVE YOU" data-ht="ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA">ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA</div>
 <img src="./leogane-info.jpg" alt="LÉOGÂNE INFO">
+<!-- VIDEO AVATAR -->
+<video controls autoplay muted loop playsinline>
+<source src="./leogane-info-avatar.mp4" type="video/mp4">
+</video>
 <a class="voice-btn" href="#contact" data-fr="🎙️ ÉCOUTER LA VOIX" data-en="🎙️ LISTEN TO THE VOICE" data-ht="🎙️ KOUTE VWA A">🎙️ KOUTE VWA A</a>
 <div class="voice-input"><input placeholder="Ekri kesyon ou la..."><button type="button" data-fr="Réponds-moi" data-en="Answer me" data-ht="Reponn mwen">Reponn mwen</button></div>
 </div>
@@ -124,11 +123,21 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <section id="contact">
 <h2 data-fr="CONTACTER LA RÉDACTION" data-en="CONTACT THE EDITORIAL OFFICE" data-ht="KONTAKTE REDAKSYON AN">KONTAKTE REDAKSYON AN</h2>
 <p class="intro" data-fr="Vous avez une information à vérifier ? Envoyez ce qui s'est passé, la date, le lieu et un contact." data-en="Do you have information for us to verify? Send what happened, the date, the location and a contact." data-ht="Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.">Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.</p>
+
+<!-- CONTACT: KONSA -->
+<div class="contact-box">
+<p>CONTACT:</p>
+<p>🇺🇸 <a href="tel:+13175381150">(317) 538-1150</a> &nbsp; 🇺🇸 <a href="tel:+14076405166">(407) 640-5166</a></p>
+<p>🇭🇹 <a href="tel:+50942544447">+50942544447</a>, &nbsp; 🇭🇹 <a href="tel:+50943437488">+50943437488</a></p>
+</div>
+
 <div class="contact-btns">
 <a href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer" data-fr="💬 Envoyer sur WhatsApp" data-en="💬 Send on WhatsApp" data-ht="💬 Voye sou WhatsApp">💬 Voye sou WhatsApp</a>
 <a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">LÉOGÂNE INFO sou Facebook</a>
+<a href="tel:+13175381150">USA: (317) 538-1150</a>
 <a href="tel:+14076405166">USA: (407) 640-5166</a>
-<a href="tel:+50943437488">Ayiti: +509 4343 7488</a>
+<a href="tel:+50942544447">Ayiti: +50942544447</a>
+<a href="tel:+50943437488">Ayiti: +50943437488</a>
 <a href="mailto:bss1815promaxdmp@gmail.com">Email</a>
 </div>
 
@@ -148,7 +157,7 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 </section>
 </main>
 
-<footer><strong>LÉOGÂNE INFO — FRONT FRONT NÈT</strong><p>PON ANT FLORID AK LAKAY • YON VWA KI RASANBLE NOU</p><p>© <span id="year"></span> LÉOGÂNE INFO</p></footer>
+<footer><strong>LÉOGÂNE INFO — FRONT FRONT NÈT</strong><p>PON ANT FLORID AK LAKAY • YON VWA KI RASANBLE NOU</p><p>CONTACT: 🇺🇸 (317) 538-1150 🇺🇸 (407) 640-5166<br>🇭🇹 +50942544447, 🇭🇹 +50943437488</p><p>© <span id="year"></span> LÉOGÂNE INFO</p></footer>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -160,7 +169,6 @@ function setLang(lang){
   document.querySelectorAll("[data-lang-btn]").forEach(b=>{
     b.classList.toggle("active", b.dataset.langBtn === lang);
   });
-  // placeholder tou chanje
   const inp = document.querySelector(".voice-input input");
   if(inp) inp.placeholder = lang==="fr" ? "Écris ta question..." : lang==="en" ? "Write your question..." : "Ekri kesyon ou la...";
 }
