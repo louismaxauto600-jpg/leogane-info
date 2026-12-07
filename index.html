@@ -19,20 +19,23 @@ h1{font-size:clamp(36px,7vw,64px);margin:10px 0 0}
 .lang-switch button.active{background:#ff7900;color:#000}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
 nav a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold}
+nav a.promaxfm-nav{background:#ff7900;color:#000;border-color:#ffac57}
 main{max-width:1100px;margin:auto;padding:20px}
 section{padding:40px 12px;border-bottom:1px solid rgba(255,121,0,.45);text-align:center}
 h2{font-size:clamp(24px,4vw,38px)}
 .intro{max-width:800px;margin:auto;line-height:1.7;color:#ffac57}
 .five-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px;margin:22px auto}
-.five-btns a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px 10px;border:2px solid #ff7900;border-radius:14px;background:linear-gradient(145deg,#241000,#000);color:#ffac57;font-weight:bold;text-align:center}
+.five-btns a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px 10px;border:2px solid #ff7900;border-radius:14px;background:linear-gradient(145deg,#241000,#000);color:#ffac57;font-weight:bold;text-align:center;cursor:pointer}
 .five-btns a:hover{background:#ff7900;color:#000}
 @media(max-width:700px){.five-btns{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.five-btns{grid-template-columns:1fr}}
+.promaxfm-big{display:block;max-width:640px;margin:22px auto;padding:18px 14px;border:3px solid #ff7900;border-radius:16px;background:linear-gradient(145deg,#ff7900,#ffac57);color:#000;font-size:22px;font-weight:bold;text-align:center;box-shadow:0 0 30px rgba(255,121,0,.55);cursor:pointer}
+.promaxfm-big:hover{background:#000;color:#ffac57}
 .voice{max-width:640px;margin:22px auto;border:2px solid #ff7900;border-radius:18px;background:#100700;padding:16px;text-align:center}
 .voice-top{border:1px solid #ff7900;border-radius:10px;padding:12px;font-weight:bold}
 .voice img{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0}
 .voice video{display:block;width:100%;height:auto;border:2px solid #ff7900;border-radius:14px;margin:12px 0;background:#000}
-.voice-btn{display:block;padding:14px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold}
+.voice-btn{display:block;padding:14px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold;cursor:pointer}
 .voice-input{display:flex;gap:8px;margin-top:10px}
 .voice-input input{flex:1;padding:12px;border-radius:10px;border:1px solid #ff7900;background:#000;color:#ffac57}
 .voice-input button{padding:12px 16px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold;border:0;cursor:pointer}
@@ -40,8 +43,14 @@ h2{font-size:clamp(24px,4vw,38px)}
 .card{background:linear-gradient(140deg,#241000,#050505);border:1px solid rgba(255,121,0,.45);border-radius:16px;padding:22px}
 .card h3{margin-top:0}
 .card p{color:#ffac57;line-height:1.6}
+/* KAT KLIKAB - PA DEAD ANKO */
+a.card{display:block;cursor:pointer;position:relative;z-index:1}
+a.card:hover{border-color:#ffac57;box-shadow:0 0 22px rgba(255,121,0,.5);transform:translateY(-3px);background:linear-gradient(140deg,#3a1a00,#000)}
+a.card:active{transform:translateY(0)}
+.card-cta{display:block;margin-top:14px;color:#ffac57;font-weight:bold}
+a.card:hover .card-cta{color:#fff}
 .socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
-.socials a{--c:#ff7900;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:12px 10px;border:2px solid var(--c);border-radius:14px;background:#100700;color:var(--c);font-weight:bold}
+.socials a{--c:#ff7900;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:12px 10px;border:2px solid var(--c);border-radius:14px;background:#100700;color:var(--c);font-weight:bold;cursor:pointer}
 .socials a:hover{background:var(--c);color:#000}
 .socials img{width:28px;height:28px}
 .fb{--c:#1877F2}.wa{--c:#25D366}.tt{--c:#FE2C55}.ig{--c:#E4405F}.tg{--c:#26A5E4}
@@ -51,7 +60,7 @@ h2{font-size:clamp(24px,4vw,38px)}
 .contact-box p{margin:12px 0;font-size:18px;font-weight:bold;color:#ffac57}
 .contact-box a{color:#ffac57}
 .contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
-.contact-btns a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold}
+.contact-btns a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold;cursor:pointer}
 footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff7900}
 </style>
 </head>
@@ -74,6 +83,7 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <a href="#nouvelles" data-fr="NOUVELLES" data-en="NEWS" data-ht="NOUVÈL">NOUVÈL</a>
 <a href="#culture" data-fr="CULTURE" data-en="CULTURE" data-ht="KILTI">KILTI</a>
 <a href="#contact" data-fr="CONTACT" data-en="CONTACT" data-ht="KONTAK">KONTAK</a>
+<a class="promaxfm-nav" href="https://pro-maxfm.com/" target="_blank" rel="noopener noreferrer">📻 PRO-MAX FM 106.5</a>
 </nav>
 </header>
 
@@ -90,33 +100,34 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-fr="📘 FACEBOOK" data-en="📘 FACEBOOK" data-ht="📘 FACEBOOK">📘 FACEBOOK</a>
 </div>
 
+<a class="promaxfm-big" href="https://pro-maxfm.com/" target="_blank" rel="noopener noreferrer" data-fr="📻 PRO-MAX FM 106.5 — ÉCOUTER EN DIRECT" data-en="📻 PRO-MAX FM 106.5 — LISTEN LIVE" data-ht="📻 PRO-MAX FM 106.5 — KOUTE LIVE">📻 PRO-MAX FM 106.5 — KOUTE LIVE</a>
+
 <div class="voice" id="voice">
 <div class="voice-top" data-fr="ALLO ALLO LÉOGÂNE INFO, ÉCOUTE-NOUS, NOUS T'AIMONS DÉJÀ" data-en="HELLO HELLO LÉOGÂNE INFO, LISTEN TO US, WE ALREADY LOVE YOU" data-ht="ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA">ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA</div>
 <img src="./leogane-info.jpg" alt="LÉOGÂNE INFO">
-<!-- VIDEO AVATAR -->
 <video controls autoplay muted loop playsinline>
 <source src="./leogane-info-avatar.mp4" type="video/mp4">
 </video>
 <a class="voice-btn" href="#contact" data-fr="🎙️ ÉCOUTER LA VOIX" data-en="🎙️ LISTEN TO THE VOICE" data-ht="🎙️ KOUTE VWA A">🎙️ KOUTE VWA A</a>
-<div class="voice-input"><input placeholder="Ekri kesyon ou la..."><button type="button" data-fr="Réponds-moi" data-en="Answer me" data-ht="Reponn mwen">Reponn mwen</button></div>
+<div class="voice-input"><input placeholder="Ekri kesyon ou la..."><button type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" data-fr="Réponds-moi" data-en="Answer me" data-ht="Reponn mwen">Reponn mwen</button></div>
 </div>
 </section>
 
 <section id="nouvelles">
 <h2 data-fr="NOUVELLES DE LA VILLE" data-en="CITY NEWS" data-ht="NOUVÈL LAVIL LA">NOUVÈL LAVIL LA</h2>
 <div class="grid">
-<article class="card"><h3 data-fr="Vie de la ville" data-en="City life" data-ht="Lavi lavil la">Lavi lavil la</h3><p data-fr="Ce qui se passe dans la ville et dans les quartiers." data-en="What's happening in the city and in the neighborhoods." data-ht="Sa k ap pase nan lavil la ak nan katye yo.">Sa k ap pase nan lavil la ak nan katye yo.</p></article>
-<article class="card"><h3 data-fr="Information vérifiée" data-en="Verified information" data-ht="Enfòmasyon verifye">Enfòmasyon verifye</h3><p data-fr="Nous vérifions avant de publier." data-en="We verify before we publish." data-ht="Nou verifye anvan nou pibliye.">Nou verifye anvan nou pibliye.</p></article>
-<article class="card"><h3 data-fr="Communauté" data-en="Community" data-ht="Kominote">Kominote</h3><p data-fr="Les organisations qui relient les familles." data-en="The organizations that connect families." data-ht="Òganizasyon ki konekte fanmi yo.">Òganizasyon ki konekte fanmi yo.</p></article>
+<a class="card" href="#contact"><h3 data-fr="Vie de la ville" data-en="City life" data-ht="Lavi lavil la">Lavi lavil la</h3><p data-fr="Ce qui se passe dans la ville et dans les quartiers." data-en="What's happening in the city and in the neighborhoods." data-ht="Sa k ap pase nan lavil la ak nan katye yo.">Sa k ap pase nan lavil la ak nan katye yo.</p><span class="card-cta" data-fr="Klike pou voye info →" data-en="Click to send info →" data-ht="Klike pou voye info →">Klike pou voye info →</span></a>
+<a class="card" href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer"><h3 data-fr="Information vérifiée" data-en="Verified information" data-ht="Enfòmasyon verifye">Enfòmasyon verifye</h3><p data-fr="Nous vérifions avant de publier." data-en="We verify before we publish." data-ht="Nou verifye anvan nou pibliye.">Nou verifye anvan nou pibliye.</p><span class="card-cta" data-fr="Klike pou voye sou WhatsApp →" data-en="Click to send on WhatsApp →" data-ht="Klike pou voye sou WhatsApp →">Klike pou voye sou WhatsApp →</span></a>
+<a class="card" href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><h3 data-fr="Communauté" data-en="Community" data-ht="Kominote">Kominote</h3><p data-fr="Les organisations qui relient les familles." data-en="The organizations that connect families." data-ht="Òganizasyon ki konekte fanmi yo.">Òganizasyon ki konekte fanmi yo.</p><span class="card-cta" data-fr="Klike pou wè Facebook →" data-en="Click to see Facebook →" data-ht="Klike pou wè Facebook →">Klike pou wè Facebook →</span></a>
 </div>
 </section>
 
 <section id="culture">
 <h2 data-fr="CULTURE ET HÉRITAGE" data-en="CULTURE AND HERITAGE" data-ht="KILTI AK ERITAJ">KILTI AK ERITAJ</h2>
 <div class="grid">
-<article class="card"><h3>RARA LÉOGÂNE</h3><p data-fr="Derrière la musique, les répétitions et le travail des musiciens." data-en="Behind the music, the rehearsals, and the work of the musicians." data-ht="Dèyè mizik la, repetisyon yo ak travay mizisyen yo.">Dèyè mizik la, repetisyon yo ak travay mizisyen yo.</p></article>
-<article class="card"><h3 data-fr="Mémoire communautaire" data-en="Community memory" data-ht="Memwa kominote a">Memwa kominote a</h3><p data-fr="Un témoignage qui aide à documenter l'histoire." data-en="A testimony that helps document history." data-ht="Yon temwayaj ki ede dokimante istwa a.">Yon temwayaj ki ede dokimante istwa a.</p></article>
-<article class="card"><h3 data-fr="Artistes et créateurs" data-en="Artists and creators" data-ht="Atis ak kreyatè">Atis ak kreyatè</h3><p data-fr="Un espace pour découvrir ceux qui créent." data-en="A space to discover those who create." data-ht="Yon espas pou dekouvri moun k ap kreye.">Yon espas pou dekouvri moun k ap kreye.</p></article>
+<a class="card" href="https://pro-maxfm.com/" target="_blank" rel="noopener noreferrer"><h3>RARA LÉOGÂNE</h3><p data-fr="Derrière la musique, les répétitions et le travail des musiciens." data-en="Behind the music, the rehearsals, and the work of the musicians." data-ht="Dèyè mizik la, repetisyon yo ak travay mizisyen yo.">Dèyè mizik la, repetisyon yo ak travay mizisyen yo.</p><span class="card-cta" data-fr="Klike pou koute PRO-MAX FM →" data-en="Click to listen to PRO-MAX FM →" data-ht="Klike pou koute PRO-MAX FM →">Klike pou koute PRO-MAX FM →</span></a>
+<a class="card" href="#contact"><h3 data-fr="Mémoire communautaire" data-en="Community memory" data-ht="Memwa kominote a">Memwa kominote a</h3><p data-fr="Un témoignage qui aide à documenter l'histoire." data-en="A testimony that helps document history." data-ht="Yon temwayaj ki ede dokimante istwa a.">Yon temwayaj ki ede dokimante istwa a.</p><span class="card-cta" data-fr="Klike pou voye temwayaj →" data-en="Click to send testimony →" data-ht="Klike pou voye temwayaj →">Klike pou voye temwayaj →</span></a>
+<a class="card" href="#contact"><h3 data-fr="Artistes et créateurs" data-en="Artists and creators" data-ht="Atis ak kreyatè">Atis ak kreyatè</h3><p data-fr="Un espace pour découvrir ceux qui créent." data-en="A space to discover those who create." data-ht="Yon espas pou dekouvri moun k ap kreye.">Yon espas pou dekouvri moun k ap kreye.</p><span class="card-cta" data-fr="Klike pou prezante w →" data-en="Click to introduce yourself →" data-ht="Klike pou prezante w →">Klike pou prezante w →</span></a>
 </div>
 </section>
 
@@ -124,7 +135,6 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <h2 data-fr="CONTACTER LA RÉDACTION" data-en="CONTACT THE EDITORIAL OFFICE" data-ht="KONTAKTE REDAKSYON AN">KONTAKTE REDAKSYON AN</h2>
 <p class="intro" data-fr="Vous avez une information à vérifier ? Envoyez ce qui s'est passé, la date, le lieu et un contact." data-en="Do you have information for us to verify? Send what happened, the date, the location and a contact." data-ht="Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.">Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.</p>
 
-<!-- CONTACT: KONSA -->
 <div class="contact-box">
 <p>CONTACT:</p>
 <p>🇺🇸 <a href="tel:+13175381150">(317) 538-1150</a> &nbsp; 🇺🇸 <a href="tel:+14076405166">(407) 640-5166</a></p>
