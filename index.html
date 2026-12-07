@@ -1,358 +1,169 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="ht" translate="no">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080300">
-  <meta name="description" content="LÉOGÂNE INFO — Nouvèl, kilti ak lavi kominotè. Yon pon ant Florid ak Lakay.">
-  <title>LÉOGÂNE INFO</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>LÉOGÂNE INFO — PON ANT FLORID AK LAKAY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#000,#1b0b00,#000);color:#ff7900;font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+header{text-align:center;padding:28px 16px 10px;border-bottom:2px solid #ff7900}
+.logo-box{width:min(100%,560px);margin:10px auto;border:2px solid #ff7900;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 30px rgba(255,121,0,.45)}
+.logo-box img{display:block;width:100%;height:auto}
+h1{font-size:clamp(36px,7vw,64px);margin:10px 0 0}
+.tagline{color:#ffac57;font-weight:bold;letter-spacing:2px}
+.lang-switch{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.lang-switch button{padding:12px 22px;border:1px solid #ff7900;border-radius:10px;background:#100700;color:#ff7900;font-weight:bold;cursor:pointer}
+.lang-switch button.active{background:#ff7900;color:#000}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
+nav a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:20px}
+section{padding:40px 12px;border-bottom:1px solid rgba(255,121,0,.45);text-align:center}
+h2{font-size:clamp(24px,4vw,38px)}
+.intro{max-width:800px;margin:auto;line-height:1.7;color:#ffac57}
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #ffb366;
-      background: linear-gradient(150deg, #050200, #190900 48%, #050200);
-    }
+/* 5 BOUTON KLIKAB */
+.five-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px;margin:22px auto}
+.five-btns a{display:flex;align-items:center;justify-content:center;min-height:70px;padding:14px 10px;border:2px solid #ff7900;border-radius:14px;background:linear-gradient(145deg,#241000,#000);color:#ffac57;font-weight:bold;text-align:center}
+.five-btns a:hover{background:#ff7900;color:#000}
+@media(max-width:700px){.five-btns{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.five-btns{grid-template-columns:1fr}}
 
-    header {
-      padding: 12px 20px;
-      border-bottom: 2px solid #ff7900;
-    }
+/* VOICE BOX - menm jan ak foto ou a */
+.voice{max-width:640px;margin:22px auto;border:2px solid #ff7900;border-radius:18px;background:#100700;padding:16px;text-align:center}
+.voice-top{border:1px solid #ff7900;border-radius:10px;padding:12px;font-weight:bold}
+.voice img{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0}
+.voice-btn{display:block;padding:14px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold}
+.voice-input{display:flex;gap:8px;margin-top:10px}
+.voice-input input{flex:1;padding:12px;border-radius:10px;border:1px solid #ff7900;background:#000;color:#ffac57}
+.voice-input button{padding:12px 16px;border-radius:10px;background:#ffac57;color:#000;font-weight:bold;border:0;cursor:pointer}
 
-    .hero {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-      text-align: center;
-    }
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;text-align:left;margin-top:20px}
+.card{background:linear-gradient(140deg,#241000,#050505);border:1px solid rgba(255,121,0,.45);border-radius:16px;padding:22px}
+.card h3{margin-top:0}
+.card p{color:#ffac57;line-height:1.6}
 
-    .hero h1 {
-      color: #ffce8c;
-      font-size: clamp(2.25rem, 8vw, 3.5rem);
-      margin: 0 0 16px;
-    }
+/* 10 SOCIAL - CHAK AK PWOP KOULE LI */
+.socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.socials a{--c:#ff7900;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:12px 10px;border:2px solid var(--c);border-radius:14px;background:#100700;color:var(--c);font-weight:bold}
+.socials a:hover{background:var(--c);color:#000}
+.socials img{width:28px;height:28px}
+.fb{--c:#1877F2}.wa{--c:#25D366}.tt{--c:#FE2C55}.ig{--c:#E4405F}.tg{--c:#26A5E4}
+.yt{--c:#FF0033}.sp{--c:#1ED760}.x{--c:#FFFFFF}.truth{--c:#7866FF}.li{--c:#0A66C2}
+@media(max-width:700px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-    .hero p,
-    section p {
-      line-height: 1.6;
-    }
-
-    .hero .tagline {
-      font-weight: 900;
-      color: #ffce8c;
-    }
-
-    .wrap {
-      max-width: 600px;
-      margin: 20px auto;
-      padding: 20px;
-      border: 2px solid #ff7900;
-      border-radius: 20px;
-      background: #2d1000;
-    }
-
-    .bubble {
-      background: #1a0a00;
-      color: #ffce8c;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid #ff7900;
-      margin: 0 0 14px;
-      font-weight: 700;
-    }
-
-    .frame {
-      box-sizing: border-box;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #000;
-      border: 3px solid #ff7900;
-      border-radius: 20px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .btn {
-      cursor: pointer;
-      width: 100%;
-      margin-top: 12px;
-      background: #ff7900;
-      color: #100500;
-      font-weight: 900;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .row input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #ff7900;
-      background: #140700;
-      color: #ffce8c;
-    }
-
-    .row input::placeholder {
-      color: #ffb366;
-    }
-
-    .row button {
-      background: #ff7900;
-      color: #100500;
-      font-weight: 900;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 20px;
-      cursor: pointer;
-    }
-
-    section {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-      border-top: 1px solid rgba(255, 140, 20, .38);
-    }
-
-    section h2,
-    .card h3 {
-      color: #ffce8c;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .card {
-      padding: 18px;
-      background: #190900;
-      border: 1px solid #a64900;
-      border-radius: 14px;
-    }
-
-    .card h3 {
-      margin: 0 0 10px;
-    }
-
-    .card p {
-      margin: 0;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 18px 0 24px;
-    }
-
-    .contact-actions a {
-      display: inline-block;
-      padding: 12px 15px;
-      background: #ff7900;
-      color: #100500;
-      border-radius: 10px;
-      font-weight: 900;
-      text-decoration: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid #ffce8c;
-      outline-offset: 4px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      border-top: 2px solid #ff7900;
-    }
-
-    @media (max-width: 660px) {
-      .wrap {
-        margin-inline: 16px;
-        padding: 14px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .row {
-        flex-direction: column;
-      }
-    }
-  </style>
+.contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.contact-btns a{padding:12px 18px;border:1px solid #ff7900;border-radius:10px;background:#100700;font-weight:bold}
+footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff7900}
+</style>
 </head>
-
 <body>
-  <header><strong>LÉOGÂNE INFO</strong></header>
 
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title">LÉOGÂNE INFO</h1>
-      <p class="tagline">YON VWA KI RASANBLE NOU</p>
-      <p>PON ANT FLORID AK LAKAY</p>
-      <p>
-        Yon espas pou nouvèl, repòtaj ak kilti Léogâne.
-        Nou bay moun Lakay ak moun nan dyaspora a plas pou yo rakonte sa k ap pase nan kominote yo.
-      </p>
-    </section>
+<header>
+<div class="logo-box"><img src="./leogane-info-logo.png" alt="LÉOGÂNE INFO"></div>
+<h1 data-fr="LÉOGÂNE INFO" data-en="LEOGANE INFO" data-ht="LÉOGÂNE INFO">LÉOGÂNE INFO</h1>
+<p class="tagline" data-fr="UNE VOIX QUI NOUS RASSEMBLE" data-en="A VOICE THAT BRINGS US TOGETHER" data-ht="YON VWA KI RASANBLE NOU">YON VWA KI RASANBLE NOU</p>
+<p class="tagline" data-fr="PONT ENTRE LA FLORIDE ET LA MAISON" data-en="BRIDGE BETWEEN FLORIDA AND HOME" data-ht="PON ANT FLORID AK LAKAY">PON ANT FLORID AK LAKAY</p>
 
-    <div class="wrap">
-      <div class="bubble" id="avatarBubble" aria-live="polite">
-        BONJOUR BONSOIR LÉOGÂNE INFO, ÉCOUTEZ-NOUS, C’EST DÉJÀ NOUS AIMER
-      </div>
+<div class="lang-switch">
+<button type="button" data-lang-btn="fr" onclick="setLang('fr')">FRA</button>
+<button type="button" data-lang-btn="en" onclick="setLang('en')">ENG</button>
+<button type="button" data-lang-btn="ht" onclick="setLang('ht')" class="active">KRE</button>
+</div>
 
-      <div class="frame">
-        <video id="avatarVideo" src="avatar-qa.mp4" autoplay muted loop playsinline></video>
-      </div>
+<nav>
+<a href="#akey" data-fr="ACCUEIL" data-en="HOME" data-ht="AKÈY">AKÈY</a>
+<a href="#nouvelles" data-fr="NOUVELLES" data-en="NEWS" data-ht="NOUVÈL">NOUVÈL</a>
+<a href="#culture" data-fr="CULTURE" data-en="CULTURE" data-ht="KILTI">KILTI</a>
+<a href="#contact" data-fr="CONTACT" data-en="CONTACT" data-ht="KONTAK">KONTAK</a>
+</nav>
+</header>
 
-      <button id="soundBtn" class="btn" type="button" onclick="toggleSound()">
-        🔊 TANDE VWA A
-      </button>
+<main>
+<section id="akey">
+<h2 data-fr="LÉOGÂNE INFO" data-en="LEOGANE INFO" data-ht="LÉOGÂNE INFO">LÉOGÂNE INFO</h2>
+<p class="intro" data-fr="Un espace pour les nouvelles, les reportages et la culture de Léogâne. Nous donnons aux gens d'ici et de la diaspora un endroit pour raconter ce qui se passe dans leurs communautés." data-en="A space for news, reporting, and Léogâne culture. We give people at home and in the diaspora a place to tell the story of what's happening in their communities." data-ht="Yon espas pou nouvèl, repòtaj ak kilti Léogâne. Nou bay moun lakay ak nan dyaspora a yon kote pou rakonte sa k ap pase nan kominote yo.">Yon espas pou nouvèl, repòtaj ak kilti Léogâne. Nou bay moun lakay ak nan dyaspora a yon kote pou rakonte sa k ap pase nan kominote yo.</p>
 
-      <div class="row">
-        <input id="qaInput" type="text" aria-label="Kesyon ou" placeholder="Ekri kesyon w la...">
-        <button id="qaBtn" type="button">Reponn mwen</button>
-      </div>
-    </div>
+<!-- 5 BOUTON KLIKAB -->
+<div class="five-btns">
+<a href="#nouvelles" data-fr="📰 NOUVELLES" data-en="📰 NEWS" data-ht="📰 NOUVÈL">📰 NOUVÈL</a>
+<a href="#culture" data-fr="🎶 CULTURE" data-en="🎶 CULTURE" data-ht="🎶 KILTI">🎶 KILTI</a>
+<a href="#voice" data-fr="🎙️ ÉCOUTER LA VOIX" data-en="🎙️ LISTEN TO THE VOICE" data-ht="🎙️ KOUTE VWA A">🎙️ KOUTE VWA A</a>
+<a href="#contact" data-fr="✉️ ENVOYER UNE INFO" data-en="✉️ SEND INFO" data-ht="✉️ VOYE INFO">✉️ VOYE INFO</a>
+<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-fr="📘 FACEBOOK" data-en="📘 FACEBOOK" data-ht="📘 FACEBOOK">📘 FACEBOOK</a>
+</div>
 
-    <section id="nouvel" aria-labelledby="nouvel-tit">
-      <h2 id="nouvel-tit">NOUVÈL</h2>
-      <p>Nou verifye sous, dat ak kote anvan nou pibliye yon enfòmasyon. Men sijè redaksyon an kouvri.</p>
+<div class="voice" id="voice">
+<div class="voice-top" data-fr="ALLO ALLO LÉOGÂNE INFO, ÉCOUTE-NOUS, NOUS T'AIMONS DÉJÀ" data-en="HELLO HELLO LÉOGÂNE INFO, LISTEN TO US, WE ALREADY LOVE YOU" data-ht="ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA">ALO ALO LÉOGÂNE INFO, KOUTE NOU, NOU RENMEN W DEJA</div>
+<img src="./leogane-info.jpg" alt="LÉOGÂNE INFO">
+<a class="voice-btn" href="#contact" data-fr="🎙️ ÉCOUTER LA VOIX" data-en="🎙️ LISTEN TO THE VOICE" data-ht="🎙️ KOUTE VWA A">🎙️ KOUTE VWA A</a>
+<div class="voice-input"><input placeholder="Ekri kesyon ou la..."><button type="button" data-fr="Réponds-moi" data-en="Answer me" data-ht="Reponn mwen">Reponn mwen</button></div>
+</div>
+</section>
 
-      <div class="cards">
-        <article class="card">
-          <h3>Léogâne</h3>
-          <p>Sa k ap pase nan vil la ak nan seksyon kominal yo, soti nan aktivite lekòl ak espò rive nan sèvis piblik ak inisyativ katye yo.</p>
-        </article>
+<section id="nouvelles">
+<h2 data-fr="NOUVELLES DE LA VILLE" data-en="CITY NEWS" data-ht="NOUVÈL LAVIL LA">NOUVÈL LAVIL LA</h2>
+<div class="grid">
+<article class="card"><h3 data-fr="Vie de la ville" data-en="City life" data-ht="Lavi lavil la">Lavi lavil la</h3><p data-fr="Ce qui se passe dans la ville et dans les quartiers." data-en="What's happening in the city and in the neighborhoods." data-ht="Sa k ap pase nan lavil la ak nan katye yo.">Sa k ap pase nan lavil la ak nan katye yo.</p></article>
+<article class="card"><h3 data-fr="Information vérifiée" data-en="Verified information" data-ht="Enfòmasyon verifye">Enfòmasyon verifye</h3><p data-fr="Nous vérifions avant de publier." data-en="We verify before we publish." data-ht="Nou verifye anvan nou pibliye.">Nou verifye anvan nou pibliye.</p></article>
+<article class="card"><h3 data-fr="Communauté" data-en="Community" data-ht="Kominote">Kominote</h3><p data-fr="Les organisations qui relient les familles." data-en="The organizations that connect families." data-ht="Òganizasyon ki konekte fanmi yo.">Òganizasyon ki konekte fanmi yo.</p></article>
+</div>
+</section>
 
-        <article class="card">
-          <h3>Ayiti</h3>
-          <p>Enfòmasyon sou desizyon ak evènman ki gen konsekans sou lavi chak jou, ak kontèks pou ede lektè yo konprann sa k ap chanje.</p>
-        </article>
+<section id="culture">
+<h2 data-fr="CULTURE ET HÉRITAGE" data-en="CULTURE AND HERITAGE" data-ht="KILTI AK ERITAJ">KILTI AK ERITAJ</h2>
+<div class="grid">
+<article class="card"><h3>RARA LÉOGÂNE</h3><p data-fr="Derrière la musique, les répétitions et le travail des musiciens." data-en="Behind the music, the rehearsals, and the work of the musicians." data-ht="Dèyè mizik la, repetisyon yo ak travay mizisyen yo.">Dèyè mizik la, repetisyon yo ak travay mizisyen yo.</p></article>
+<article class="card"><h3 data-fr="Mémoire communautaire" data-en="Community memory" data-ht="Memwa kominote a">Memwa kominote a</h3><p data-fr="Un témoignage qui aide à documenter l'histoire." data-en="A testimony that helps document history." data-ht="Yon temwayaj ki ede dokimante istwa a.">Yon temwayaj ki ede dokimante istwa a.</p></article>
+<article class="card"><h3 data-fr="Artistes et créateurs" data-en="Artists and creators" data-ht="Atis ak kreyatè">Atis ak kreyatè</h3><p data-fr="Un espace pour découvrir ceux qui créent." data-en="A space to discover those who create." data-ht="Yon espas pou dekouvri moun k ap kreye.">Yon espas pou dekouvri moun k ap kreye.</p></article>
+</div>
+</section>
 
-        <article class="card">
-          <h3>Florid ak dyaspora a</h3>
-          <p>Rankont kominotè, aktivite òganizasyon ayisyen ak pwojè ki konekte fanmi ak kominote aletranje ak moun Lakay.</p>
-        </article>
-      </div>
-    </section>
+<section id="contact">
+<h2 data-fr="CONTACTER LA RÉDACTION" data-en="CONTACT THE EDITORIAL OFFICE" data-ht="KONTAKTE REDAKSYON AN">KONTAKTE REDAKSYON AN</h2>
+<p class="intro" data-fr="Vous avez une information à vérifier ? Envoyez ce qui s'est passé, la date, le lieu et un contact." data-en="Do you have information for us to verify? Send what happened, the date, the location and a contact." data-ht="Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.">Ou gen enfòmasyon pou nou verifye ? Voye sa k pase a, dat la, kote a ak yon kontak.</p>
+<div class="contact-btns">
+<a href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer" data-fr="💬 Envoyer sur WhatsApp" data-en="💬 Send on WhatsApp" data-ht="💬 Voye sou WhatsApp">💬 Voye sou WhatsApp</a>
+<a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">LÉOGÂNE INFO sou Facebook</a>
+<a href="tel:+14076405166">USA: (407) 640-5166</a>
+<a href="tel:+50943437488">Ayiti: +509 4343 7488</a>
+<a href="mailto:bss1815promaxdmp@gmail.com">Email</a>
+</div>
 
-    <section id="kilti" aria-labelledby="kilti-tit">
-      <h2 id="kilti-tit">KILTI AK ERITAJ</h2>
-      <p>Istwa Léogâne pase nan mizik, nan tradisyon ak nan temwayaj moun ki viv li yo.</p>
+<h2 style="margin-top:40px">10 REZO SOSYAL</h2>
+<div class="socials">
+<a class="fb" href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt=""> Facebook</a>
+<a class="wa" href="https://wa.me/50943437488" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt=""> WhatsApp</a>
+<a class="tt" href="https://www.tiktok.com/@maximax1960" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/tiktok/FE2C55" alt=""> TikTok</a>
+<a class="ig" href="https://www.instagram.com/lebaron072/" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt=""> Instagram</a>
+<a class="tg" href="https://t.me/bss1815dmp" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt=""> Telegram</a>
+<a class="yt" href="https://www.youtube.com/@BSS1815PROMAXDMP" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt=""> YouTube</a>
+<a class="sp" href="https://open.spotify.com/user/31tjmtdar45qgcpjpiwps5rqrici" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt=""> Spotify</a>
+<a class="x" href="https://x.com/w05g2m" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt=""> X / Twitter</a>
+<a class="truth" href="https://truthsocial.com/@briyant_soley_1815" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/truthsocial/7866FF" alt=""> Truth Social</a>
+<a class="li" href="https://www.linkedin.com/in/maximax-multi-services-075ba2314" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt=""> LinkedIn</a>
+</div>
+</section>
+</main>
 
-      <div class="cards">
-        <article class="card">
-          <h3>Rara Léogâne</h3>
-          <p>Dèyè mizik la gen repetisyon, konbit ak travay mizisyen yo. Vaksin, tanbou ak kès fè pati son ki bay bann rara yo idantite yo.</p>
-        </article>
+<footer><strong>LÉOGÂNE INFO — FRONT FRONT NÈT</strong><p>PON ANT FLORID AK LAKAY • YON VWA KI RASANBLE NOU</p><p>© <span id="year"></span> LÉOGÂNE INFO</p></footer>
 
-        <article class="card">
-          <h3>Memwa kominote a</h3>
-          <p>Yon ansyen foto, yon temwayaj oswa istwa yon fanmi ka ede dokimante fason yon katye, yon bann oswa yon tradisyon te pran nesans.</p>
-        </article>
-
-        <article class="card">
-          <h3>Atis ak kreyatè</h3>
-          <p>Yon espas pou dekouvri moun k ap fè mizik, dans, atizana ak lòt travay kreyatif nan Léogâne ak nan dyaspora a.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="kontak" aria-labelledby="kontak-tit">
-      <h2 id="kontak-tit">KONTAKTE REDAKSYON AN</h2>
-      <p>
-        Ou gen yon enfòmasyon pou nou verifye, yon aktivite pou anonse
-        oswa yon temwayaj sou Léogâne? Voye sa k pase a, dat la, kote a
-        ak yon kontak nou ka itilize pou n suiv dosye a.
-      </p>
-
-      <div class="contact-actions">
-        <a href="https://wa.me/14076405166">Voye yon sijè sou WhatsApp</a>
-        <a href="https://www.facebook.com/share/1CydsMYFqV/?mibextid=wwXIfr">LÉOGÂNE INFO sou Facebook</a>
-      </div>
-
-      <div class="contact-actions" aria-label="Nimewo telefòn">
-        <a href="tel:+13175381150">USA · (317) 538-1150</a>
-        <a href="tel:+14076405166">Florida · (407) 640-5166</a>
-        <a href="tel:+50944829869">Ayiti · +509 4482-9869</a>
-      </div>
-    </section>
-  </main>
-
-  <footer><p>LÉOGÂNE INFO — DEVAN DEVAN NÈT!</p></footer>
-
-  <script>
-    let on = false;
-
-    function toggleSound() {
-      const video = document.getElementById("avatarVideo");
-      const button = document.getElementById("soundBtn");
-      if (!video) return;
-
-      on = !on;
-      video.muted = !on;
-      video.volume = 1;
-
-      if (on) {
-        video.play();
-        button.textContent = "🔇 FEMEN VWA A";
-      } else {
-        button.textContent = "🔊 TANDE VWA A";
-      }
-    }
-
-    function showQa(key) {
-      const messages = {
-        contact: "USA (317) 538-1150 — Florida (407) 640-5166 — Ayiti +509 4482-9869",
-        social: "TikTok, Telegram, Facebook, Instagram @lebaron072, WhatsApp, YouTube",
-        business: "Kontakte nou sou WhatsApp (407) 640-5166",
-        culture: "Kilti Léogâne: rara, istwa, mizik.",
-        about: "LÉOGÂNE INFO — Yon vwa ki rasanble nou."
-      };
-
-      document.getElementById("avatarBubble").textContent =
-        messages[key] || "Mèsi pou kesyon w la! Rele nou nan (407) 640-5166.";
-    }
-
-    function ans(text) {
-      const question = (text || "").toLowerCase();
-      if (question.includes("kontak") || question.includes("contact") || question.includes("phone")) return "contact";
-      if (question.includes("rezo") || question.includes("social") || question.includes("tiktok")) return "social";
-      if (question.includes("biznis") || question.includes("business")) return "business";
-      if (question.includes("kilti") || question.includes("culture")) return "culture";
-      return "about";
-    }
-
-    const qaInput = document.getElementById("qaInput");
-    const qaButton = document.getElementById("qaBtn");
-
-    qaButton.addEventListener("click", () => {
-      const question = qaInput.value.trim();
-      showQa(ans(question));
-      qaInput.value = "";
-    });
-
-    qaInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") qaButton.click();
-    });
-  </script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-fr]").forEach(el=>{
+    if(el.dataset[lang]) el.textContent = el.dataset[lang];
+  });
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>{
+    b.classList.toggle("active", b.dataset.langBtn === lang);
+  });
+  // placeholder tou chanje
+  const inp = document.querySelector(".voice-input input");
+  if(inp) inp.placeholder = lang==="fr" ? "Écris ta question..." : lang==="en" ? "Write your question..." : "Ekri kesyon ou la...";
+}
+</script>
 </body>
 </html>
