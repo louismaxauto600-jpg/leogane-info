@@ -85,6 +85,7 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <a href="#nouvel-kilti-kominote" data-fr="NOUVELLES CULTURE COMMUNAUTÉ" data-en="COMMUNITY CULTURE NEWS" data-ht="NOUVEL KILTI KOMINOTE">NOUVEL KILTI KOMINOTE</a>
 <a href="#contact" data-fr="CONTACT" data-en="CONTACT" data-ht="KONTAK">KONTAK</a>
 <a class="promaxfm-nav" href="https://pro-maxfm.com/" target="_blank" rel="noopener noreferrer">📻 PRO-MAX FM 106.5</a>
+<a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=leogane-info&amp;lang=ht" target="_blank" rel="noopener noreferrer" style="color:#ffac57;background:#130900;border:1px solid #ff7900;padding:8px;border-radius:8px">AI CENTER ↗</a>
 </nav>
 </header>
 
@@ -110,7 +111,10 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <source src="./leogane-info-avatar.mp4" type="video/mp4">
 </video>
 <a class="voice-btn" href="#contact" data-fr="🎙️ ÉCOUTER LA VOIX" data-en="🎙️ LISTEN TO THE VOICE" data-ht="🎙️ KOUTE VWA A">🎙️ KOUTE VWA A</a>
-<div class="voice-input"><input placeholder="Ekri kesyon ou la..."><button type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" data-fr="Réponds-moi" data-en="Answer me" data-ht="Reponn mwen">Reponn mwen</button></div>
+<div data-dmp-panel style="width:100%;min-width:0;grid-column:1/-1;margin:18px auto;max-width:780px;text-align:center;box-sizing:border-box">
+<a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=leogane-info&amp;lang=ht" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#130900;color:#ffac57;border:1px solid #ff7900;border-radius:10px;padding:12px;font:bold 16px Arial;text-decoration:none">AI CENTER • PROF AVATAR ↗</a>
+<iframe title="BSS1815 AI — leogane-info" loading="lazy" referrerpolicy="no-referrer" src="https://bss1815pro-maxdmp.com/ai-center?project=leogane-info&amp;lang=ht&amp;embed=1" style="display:block;width:100%;height:530px;max-width:100%;margin:12px auto 0;border:1px solid #ff7900;border-radius:15px;box-sizing:border-box;background:#000"></iframe>
+</div>
 </div>
 </section>
 
@@ -120,4 +124,20 @@ footer{padding:30px;text-align:center;background:#000;border-top:2px solid #ff79
 <a class="card" href="#contact"><h3 data-fr="Vie de la ville" data-en="City life" data-ht="Lavi
  lavil la">Lavi lavil la</h3></a></div></section>
 <section id="contact" style="text-align:center;background:#100700;color:#ffa652;padding:24px;overflow-wrap:anywhere"><h2>BSS1815 PRO-MAX DMP</h2><p><a href="tel:+14076405166">🇺🇸 (407) 640-5166</a></p><p><a href="tel:+13175381150">🇺🇸 (317) 538-1150</a></p><p><a href="tel:+15162168494">🇺🇸 (516) 216-8494</a></p><p><a href="tel:+50942544447">🇭🇹 +509 4254 4447</a></p><p><a href="tel:+50943437488">🇭🇹 +509 4343 7488</a></p><p style="text-align:center;overflow-wrap:anywhere"><a href="mailto:bss1815promaxdmp@gmail.com">bss1815promaxdmp@gmail.com</a><br><a href="https://bss1815pro-maxdmp.com/">bss1815pro-maxdmp.com</a></p></section>
+<script>
+(()=>{
+ const frame=document.querySelector('[data-dmp-panel] iframe');
+ const links=document.querySelectorAll('a[data-dmp-link]');
+ function syncLanguage(){
+   const lang=document.documentElement.lang.split('-')[0].toLowerCase();
+   if(!['en','ht','fr'].includes(lang))return;
+   for(const el of [...links,frame]){
+     const key=el===frame?'src':'href', url=new URL(el[key]);
+     if(url.searchParams.get('lang')!==lang){url.searchParams.set('lang',lang);el[key]=url.href;}
+   }
+ }
+ syncLanguage();
+ new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body></html>
